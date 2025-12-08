@@ -1,0 +1,34 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+html {
+    height: 100vh;
+}
+
+body {
+    height: 100vh;
+    width: 100%;
+    margin: 0;
+}
+
+main {
+    height: 100vh;
+    width: 100%;
+    margin: auto;
+}
+
+:root {
+    width: 100%;
+    place-items: center;
+    color: white;
+}
+
+body {
+    color: white;
+}
+
+input[type="datetime-local"] {
+    color-scheme: dark;
+}
