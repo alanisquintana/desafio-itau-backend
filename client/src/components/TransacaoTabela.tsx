@@ -55,7 +55,7 @@ function TransacaoTabelaComponent() {
     handleFilterDataInicioChange,
     handleFilterDataFimChange,
     handleDelete,
-    refetch,
+    addTransacao,
   } = useTransacoes()
 
   if (loading) {
@@ -88,7 +88,7 @@ function TransacaoTabelaComponent() {
           onFilterDataInicioChange={handleFilterDataInicioChange}
           onFilterDataFimChange={handleFilterDataFimChange}
         />
-        <CriarTransacao onTransacaoCriada={refetch} />
+        <CriarTransacao onTransacaoCriada={addTransacao} />
       </div>
       <Card className="p-4 w-full">
       <div className="overflow-x-auto">

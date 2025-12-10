@@ -150,6 +150,10 @@ export const useTransacoes = () => {
     [sortedTransactions.length, rowsPerPage]
   )
 
+  const addTransacao = (novaTransacao: Transacao) => {
+    setTransactions(prev => [novaTransacao, ...prev])
+  }
+
   return {
     transactions,
     loading,
@@ -171,5 +175,6 @@ export const useTransacoes = () => {
     handleFilterDataFimChange,
     handleDelete,
     refetch: fetchTransacoes,
+    addTransacao,
   }
 }

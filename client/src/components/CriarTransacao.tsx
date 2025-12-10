@@ -5,7 +5,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Plus } from "lucide-react"
 
 interface CriarTransacaoProps {
-  onTransacaoCriada?: () => void
+  onTransacaoCriada?: (transacao: { id: number; valor: number; dataHora: string }) => void
 }
 
 function CriarTransacao({ onTransacaoCriada }: CriarTransacaoProps) {
@@ -62,12 +62,14 @@ function CriarTransacao({ onTransacaoCriada }: CriarTransacaoProps) {
         throw new Error(errorData.message || "Erro ao criar transação")
       }
 
+      const novaTransacao = await response.json()
+
       setSuccess(true)
       setValor("")
       setValorFormatado("")
       
       if (onTransacaoCriada) {
-        onTransacaoCriada()
+        onTransacaoCriada(novaTransacao)
       }
 
       setTimeout(() => setSuccess(false), 3000)
@@ -85,12 +87,6 @@ function CriarTransacao({ onTransacaoCriada }: CriarTransacaoProps) {
       {error && (
         <Alert variant="destructive" className="mb-4">
           <AlertDescription>{error}</AlertDescription>
-        </Alert>
-      )}
-
-      {success && (
-        <Alert className="mb-4 bg-green-50 text-green-900 border-green-200">
-          <AlertDescription>Transação criada com sucesso!</AlertDescription>
         </Alert>
       )}
 
