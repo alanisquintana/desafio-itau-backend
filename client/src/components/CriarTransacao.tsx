@@ -91,35 +91,34 @@ function CriarTransacao({ onTransacaoCriada }: CriarTransacaoProps) {
       )}
 
       <form onSubmit={handleSubmit}>
-        <div className="mb-4">
+        <div>
           <label htmlFor="valor" className="text-sm font-medium text-white mb-2 block">
             Valor: <span className="text-red-400">*</span>
           </label>
-          <div className="relative">
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-white text-sm">
-              R$
-            </span>
-            <input
-              id="valor"
-              type="text"
-              value={valorFormatado}
-              onChange={handleValorChange}
-              placeholder="0,00"
-              required
-              className="border rounded-md px-3 py-2 pl-10 text-sm text-white w-full transition-colors outline-none"
-            />
+          <div className="flex gap-2">
+            <div className="relative flex-1">
+              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-white text-sm">
+                R$
+              </span>
+              <input
+                id="valor"
+                type="text"
+                value={valorFormatado}
+                onChange={handleValorChange}
+                placeholder="0,00"
+                required
+                className="border rounded-md px-3 py-2 pl-10 text-sm text-white w-full transition-colors outline-none"
+              />
+            </div>
+            <Button
+              type="submit"
+              disabled={loading || !valor || parseFloat(valor) <= 0}
+              className="flex items-center gap-2 bg-[var(--azul-itau)] hover:bg-[var(--azul-itau-escuro)] text-white transition-colors whitespace-nowrap"
+            >
+              <Plus className="h-4 w-4" />
+              {loading ? "Aguarde..." : "Efetuar Transação"}
+            </Button>
           </div>
-        </div>
-
-        <div className="flex justify-end">
-          <Button
-            type="submit"
-            disabled={loading || !valor || parseFloat(valor) <= 0}
-            className="flex items-center gap-2 bg-[var(--azul-itau)] hover:bg-[var(--azul-itau-escuro)] text-white transition-colors"
-          >
-            <Plus className="h-4 w-4" />
-            {loading ? "Criando..." : "Criar Transação"}
-          </Button>
         </div>
       </form>
     </Card>
