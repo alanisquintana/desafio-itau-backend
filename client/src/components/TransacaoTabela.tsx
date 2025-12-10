@@ -20,6 +20,7 @@ import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { ChevronLeft, ChevronRight, ArrowUpDown, ArrowUp, ArrowDown, Trash2 } from "lucide-react"
 
+import TransacaoFiltros from "./TransacaoFiltros"
 import { useTransacoes, type SortOrder } from "../hooks/useTransacaoTabela"
 import { formatValor, formatData } from "../utils/formatters"
 import { COLUMNS, ROWS_PER_PAGE_OPTIONS, ARROW_COLOR, ARROW_CLASS } from "../utils/constants"
@@ -88,48 +89,14 @@ function TransacaoTabelaComponent() {
 
   return (
     <>
-      <Card className="p-4 w-full mb-4">
-        <h2 className="text-lg font-semibold text-white mb-4">Filtros</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div>
-            <label htmlFor="filter-id" className="text-sm font-medium text-white mb-2 block">
-              ID da Transação:
-            </label>
-            <input
-              id="filter-id"
-              type="text"
-              value={filterById}
-              onChange={(e) => handleFilterChange(e.target.value)}
-              placeholder="Digite o ID"
-              className="border rounded-md px-3 py-2 text-sm text-white w-full transition-colors outline-none"
-            />
-          </div>
-          <div>
-            <label htmlFor="filter-data-inicio" className="text-sm font-medium text-white mb-2 block">
-              Data e Hora Inicial:
-            </label>
-            <input
-              id="filter-data-inicio"
-              type="datetime-local"
-              value={filterDataInicio}
-              onChange={(e) => handleFilterDataInicioChange(e.target.value)}
-              className="border rounded-md px-3 py-2 text-sm text-white w-full transition-colors outline-none"
-            />
-          </div>
-          <div>
-            <label htmlFor="filter-data-fim" className="text-sm font-medium text-white mb-2 block">
-              Data e Hora Final:
-            </label>
-            <input
-              id="filter-data-fim"
-              type="datetime-local"
-              value={filterDataFim}
-              onChange={(e) => handleFilterDataFimChange(e.target.value)}
-              className="border rounded-md px-3 py-2 text-sm text-white w-full transition-colors outline-none"
-            />
-          </div>
-        </div>
-      </Card>
+      <TransacaoFiltros
+        filterById={filterById}
+        filterDataInicio={filterDataInicio}
+        filterDataFim={filterDataFim}
+        onFilterIdChange={handleFilterChange}
+        onFilterDataInicioChange={handleFilterDataInicioChange}
+        onFilterDataFimChange={handleFilterDataFimChange}
+      />
       <Card className="p-4 w-full">
       <div className="overflow-x-auto">
         <Table>
@@ -146,7 +113,7 @@ function TransacaoTabelaComponent() {
                         variant="ghost"
                         size="sm"
                         onClick={() => handleSort(field)}
-                        className="h-8 px-2 flex items-center gap-1 hover:[color:var(--laranja-itau)] transition-colors"
+                        className="h-8 px-2 flex items-center gap-1 hover:[color:var(--azul-itau)] transition-colors"
                       >
                         {col.label}
                         <SortIcon 

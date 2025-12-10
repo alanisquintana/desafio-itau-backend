@@ -19,12 +19,6 @@ export default function Header() {
               </span>
             </div>
           </div>
-
-          <nav className="header-menu-box flex items-center gap-6">
-            <span className="header-menu-item text-sm font-medium text-white hover:[color:var(--laranja-itau)] cursor-pointer transition-colors">
-              Transações
-            </span>
-          </nav>
         </div>
       </Card>
     </header>
