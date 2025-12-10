@@ -21,6 +21,7 @@ import { Button } from "@/components/ui/button"
 import { ChevronLeft, ChevronRight, ArrowUpDown, ArrowUp, ArrowDown, Trash2 } from "lucide-react"
 
 import TransacaoFiltros from "./TransacaoFiltros"
+import CriarTransacao from "./CriarTransacao"
 import { useTransacoes, type SortOrder } from "../hooks/useTransacaoTabela"
 import { formatValor, formatData } from "../utils/formatters"
 import { COLUMNS, ROWS_PER_PAGE_OPTIONS, ARROW_COLOR, ARROW_CLASS } from "../utils/constants"
@@ -36,7 +37,6 @@ const SortIcon = ({ sortOrder, isActive }: { sortOrder: SortOrder; isActive: boo
 
 function TransacaoTabelaComponent() {
   const {
-    transactions,
     loading,
     error,
     page,
@@ -55,6 +55,7 @@ function TransacaoTabelaComponent() {
     handleFilterDataInicioChange,
     handleFilterDataFimChange,
     handleDelete,
+    refetch,
   } = useTransacoes()
 
   if (loading) {
@@ -76,31 +77,24 @@ function TransacaoTabelaComponent() {
     )
   }
 
-  if (!transactions.length) {
-    return (
-      <Alert>
-        <AlertTitle>Nenhuma transação encontrada</AlertTitle>
-        <AlertDescription>
-          Não há registros de transações disponíveis.
-        </AlertDescription>
-      </Alert>
-    )
-  }
-
   return (
     <>
-      <TransacaoFiltros
-        filterById={filterById}
-        filterDataInicio={filterDataInicio}
-        filterDataFim={filterDataFim}
-        onFilterIdChange={handleFilterChange}
-        onFilterDataInicioChange={handleFilterDataInicioChange}
-        onFilterDataFimChange={handleFilterDataFimChange}
-      />
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
+        <TransacaoFiltros
+          filterById={filterById}
+          filterDataInicio={filterDataInicio}
+          filterDataFim={filterDataFim}
+          onFilterIdChange={handleFilterChange}
+          onFilterDataInicioChange={handleFilterDataInicioChange}
+          onFilterDataFimChange={handleFilterDataFimChange}
+        />
+        <CriarTransacao onTransacaoCriada={refetch} />
+      </div>
       <Card className="p-4 w-full">
       <div className="overflow-x-auto">
         <Table>
           <TableHeader>
+            <h2 className="text-lg font-semibold text-white mb-4">Transações</h2>
             <TableRow>
               {TABLE_COLUMNS.map((col) => {
                 const fieldMap = { 'Id': 'id', 'Valor': 'valor', 'Data': 'dataHora' } as const
@@ -130,24 +124,32 @@ function TransacaoTabelaComponent() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {paginatedTransactions.map((tx) => (
-              <TableRow key={tx.id}>
-                <TableCell>{tx.id}</TableCell>
-                <TableCell>{formatValor(tx.valor)}</TableCell>
-                <TableCell>{formatData(tx.dataHora)}</TableCell>
-                <TableCell>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => handleDelete(tx.id)}
-                    className="h-8 w-8 p-0 hover:bg-red-50 hover:text-red-400 transition-colors"
-                    aria-label="Deletar transação"
-                  >
-                    <Trash2 className="h-4 w-4" />
-                  </Button>
+            {paginatedTransactions.length === 0 ? (
+              <TableRow>
+                <TableCell colSpan={TABLE_COLUMNS.length} className="text-center text-muted-foreground py-8">
+                  Nenhuma transação encontrada
                 </TableCell>
               </TableRow>
-            ))}
+            ) : (
+              paginatedTransactions.map((tx) => (
+                <TableRow key={tx.id}>
+                  <TableCell>{tx.id}</TableCell>
+                  <TableCell>{formatValor(tx.valor)}</TableCell>
+                  <TableCell>{formatData(tx.dataHora)}</TableCell>
+                  <TableCell>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => handleDelete(tx.id)}
+                      className="h-8 w-8 p-0 hover:bg-red-50 hover:text-red-400 transition-colors"
+                      aria-label="Deletar transação"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
+                  </TableCell>
+                </TableRow>
+              ))
+            )}
           </TableBody>
         </Table>
       </div>

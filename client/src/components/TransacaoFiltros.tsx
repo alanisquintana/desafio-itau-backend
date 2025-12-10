@@ -18,7 +18,7 @@ function TransacaoFiltros({
   onFilterDataFimChange,
 }: TransacaoFiltrosProps) {
   return (
-    <Card className="p-4 w-full mb-4">
+    <Card className="p-4 w-full h-fit">
       <h2 className="text-lg font-semibold text-white mb-4">Filtros</h2>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div>

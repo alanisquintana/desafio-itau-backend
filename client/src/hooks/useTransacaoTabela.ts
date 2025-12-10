@@ -19,7 +19,7 @@ export const useTransacoes = () => {
   const [filterDataInicio, setFilterDataInicio] = useState<string>('')
   const [filterDataFim, setFilterDataFim] = useState<string>('')
 
-  useEffect(() => {
+  const fetchTransacoes = () => {
     setLoading(true)
     setError(null)
     fetch(`${apiUrl}/transacao`)
@@ -33,6 +33,10 @@ export const useTransacoes = () => {
         setTransactions([])
       })
       .finally(() => setLoading(false))
+  }
+
+  useEffect(() => {
+    fetchTransacoes()
   }, [apiUrl])
 
   const handleChangePage = (newPage: number) => {
@@ -166,5 +170,6 @@ export const useTransacoes = () => {
     handleFilterDataInicioChange,
     handleFilterDataFimChange,
     handleDelete,
+    refetch: fetchTransacoes,
   }
 }
