@@ -72,9 +72,9 @@ class TransacaoServiceTest {
 
         assertNotNull(resultado);
         assertEquals(2, resultado.size());
-        assertEquals(1, resultado.get(0).getId());
-        assertEquals(100.0, resultado.get(0).getValor());
-        assertEquals(OffsetDateTime.of(2025, 10, 22, 10, 0, 0, 0, ZoneOffset.UTC), resultado.get(0).getDataHora());
+        assertEquals(1, resultado.getFirst().getId());
+        assertEquals(100.0, resultado.getFirst().getValor());
+        assertEquals(OffsetDateTime.of(2025, 10, 22, 10, 0, 0, 0, ZoneOffset.UTC), resultado.getFirst().getDataHora());
 
         verify(repository, times(1)).findAll();
     }
